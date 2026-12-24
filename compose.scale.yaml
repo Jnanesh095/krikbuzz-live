@@ -1,0 +1,33 @@
+# Run with: docker compose -f compose.yaml -f compose.scale.yaml up --build
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  app:
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+  gateway:
+    build: .
+    command: ["node","backend/src/gateway.js"]
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/krikbuzz
+      REDIS_URL: redis://redis:6379
+      PRIMARY_URL: http://app:4000
+      GATEWAY_PORT: 4001
+    ports:
+      - "4001:4001"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      app:
+        condition: service_started

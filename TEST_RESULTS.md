@@ -1,0 +1,11 @@
+# Verification results
+- Node 24.24.0 / npm 11.21.3: npm install succeeded.
+- npm run build: Vite production bundle generated successfully.
+- npm test: 13 tests discovered; 12 passed, 0 failed, 1 skipped (opt-in MongoDB restart test).
+- API tests used a real HTTP and WebSocket server with the in-memory storage adapter.
+- Two simultaneous local WebSocket clients received a committed test delivery within 1 second; reconnect replay returned exactly the missed sequence range before the next live delivery.
+- G2 fallback summary persistence and broadcast passed.
+- Redis gateway source and server passed node --check; real Redis and MongoDB services were not available for integration runs.
+- Live Gemini provider was not tested with a key; mock and deterministic mode were verified.
+- Visual browser smoke test could not run: the installed Chromium launcher pointed to a missing binary. Responsive layout is implemented but visual/browser behavior remains to be checked.
+- No deployment or submission was performed.
